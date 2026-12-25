@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaStar Controller, Splicer &amp; Receiving Card Engineering Calculator (2027 Reference)</title>
+  <meta name="description" content="Open-source AV engineering calculator &amp; reference: compute NovaStar RJ45 Ethernet port pixel loads (VX400/VX600/VX1000/H-Series), discontinued MRV336/A5s receiving card replacements, and 5V/4.2V LED power supply sizing." />
+  <meta name="robots" content="index, follow" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "NovaStar LED Controller, Video Splicer & Receiving Card Engineering Compatibility Reference",
+    "description": "Interactive Ethernet port pixel-loading calculator, legacy NovaStar receiving card drop-in replacement matrix, and DC power supply derating formulas for commercial LED video walls.",
+    "proficiencyLevel": "Expert",
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25"
+  }
+  </script>
+  <style>
+    :root { --bg:#0f172a; --card:#ffffff; --text:#0f172a; --muted:#475569; --accent:#0284c7; --border:#cbd5e1; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:#f8fafc; color:var(--text); line-height:1.65; }
+    header { background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%); color:#f8fafc; padding:42px 20px; }
+    .wrap { max-width:980px; margin:0 auto; }
+    .badge { display:inline-block; background:#0284c7; color:#fff; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; letter-spacing:0.04em; text-transform:uppercase; margin-bottom:10px; }
+    h1 { margin:0 0 10px; font-size:28px; line-height:1.3; }
+    header p { margin:0; color:#cbd5e1; max-width:780px; font-size:15.5px; }
+    main { max-width:980px; margin:28px auto 60px; padding:0 20px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:24px; margin-bottom:26px; box-shadow:0 2px 8px rgba(15,23,42,0.04); }
+    h2 { margin-top:0; font-size:21px; border-bottom:2px solid #e2e8f0; padding-bottom:8px; }
+    .calc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin:16px 0; }
+    label { display:block; font-size:13px; font-weight:600; color:#334155; }
+    input, select { width:100%; padding:9px 10px; margin-top:5px; border:1px solid #94a3b8; border-radius:6px; font-size:14px; }
+    .out-box { background:#0f172a; color:#f8fafc; padding:16px 18px; border-radius:8px; font-size:14.5px; margin-top:12px; }
+    .out-box strong { color:#38bdf8; }
+    table { width:100%; border-collapse:collapse; font-size:14px; margin:14px 0; }
+    th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; }
+    th { background:#0f172a; color:#fff; }
+    tr:nth-child(even) td { background:#f8fafc; }
+    a { color:#0369a1; font-weight:600; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .res-list li { margin-bottom:8px; }
+    footer { text-align:center; font-size:13px; color:var(--muted); padding:24px 20px; border-top:1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <span class="badge">Open-Source AV Field Engineering Reference</span>
+      <h1>NovaStar LED Controller, Video Splicer &amp; Receiving Card Calculator</h1>
+      <p>Instant Gigabit Ethernet RJ45 port pixel-load estimator (8-bit / 10-bit / 12-bit), discontinued receiving card pin-compatible replacement matrix, and cabinet DC power supply derating guide.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. Interactive NovaStar RJ45 Port Load &amp; Controller Selector</h2>
+      <p>Enter your LED video wall pixel matrix and bit-depth to calculate required Gigabit Ethernet output ports, optical 10G fiber channels, and matching NovaStar all-in-one controller or H-Series splicer capacity.</p>
+      <div class="calc-grid">
+        <label>Wall Width (Pixels)
+          <input type="number" id="px-w" value="3840" min="128" max="32768" step="64" />
+        </label>
+        <label>Wall Height (Pixels)
+          <input type="number" id="px-h" value="2160" min="128" max="16384" step="64" />
+        </label>
+        <label>Color Depth &amp; Frame Rate
+          <select id="bit-mode">
+            <option value="650000">8-Bit @ 60Hz (650,000 px / RJ45 port)</option>
+            <option value="325000">10-Bit HDR @ 60Hz — VX/MCTRL (325,000 px / port)</option>
+            <option value="480000">10-Bit HDR @ 60Hz — COEX MX40 Pro (480,000 px / port)</option>
+            <option value="325000">8-Bit @ 120Hz High Frame (325,000 px / port)</option>
+          </select>
+        </label>
+      </div>
+      <div class="out-box" id="calc-result">
+        Total Pixels: <strong>8,294,400 px</strong> | Minimum RJ45 Ports Needed: <strong>13 ports</strong> (at 95% practical cabinet-grid packing: <strong>14–16 ports</strong>) | Recommended Hardware: <strong>NovaStar VX16s / MCTRL4K / MX40 Pro / H2 Splicer</strong>.
+      </div>
+      <p style="margin:14px 0 0;font-size:14px;">
+        Full port-by-port specs &amp; live spare hardware pricing:
+        <a href="https://ledonlinesale.com/novastar-vx400-vs-vx600-vs-vx1000-pro-comparison/">NovaStar VX400 vs. VX600 vs. VX1000 Comparison Matrix</a> &bull;
+        <a href="https://ledonlinesale.com/novastar-h2-h5-h9-h15-h20-splicer-configuration-guide/">NovaStar H2 / H5 / H9 / H15 / H20 Splicer Configuration Guide</a>
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. Discontinued NovaStar Receiving Card Drop-In Replacement Table</h2>
+      <p>Use this cross-reference when servicing older fixed or touring LED cabinets whose original MRV or Armor receiving card is end-of-life (EOL):</p>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Legacy / EOL Receiving Card</th>
+              <th>Interface Type</th>
+              <th>Active Replacement SKU</th>
+              <th>Max Cabinet Load &amp; Field Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>MRV300 / MRV330 / MRV328</strong></td>
+              <td>8 &times; HUB75E</td>
+              <td><strong>NovaStar MRV208-1 / MRV412</strong></td>
+              <td>256&times;256 to 512&times;512 px; reload <code>.rcfgx</code> in NovaLCT V5.4+</td>
+            </tr>
+            <tr>
+              <td><strong>MRV336 / MRV316 / MRV366</strong></td>
+              <td>16 &times; HUB75E</td>
+              <td><strong>NovaStar MRV416</strong></td>
+              <td>512&times;384 / 512&times;512 px (PWM IC); direct 16-group ribbon match</td>
+            </tr>
+            <tr>
+              <td><strong>Armor A4s / A5s</strong></td>
+              <td>High-Density Board Connector</td>
+              <td><strong>NovaStar A5s Plus</strong></td>
+              <td>512&times;384 px; supports pixel-level chroma calibration &amp; seam correction</td>
+            </tr>
+            <tr>
+              <td><strong>Armor A7s / A8s</strong></td>
+              <td>High-Density Board Connector</td>
+              <td><strong>NovaStar A8s-N / A10s Pro</strong></td>
+              <td>HDR10/HLG, low latency &amp; 90&deg; image rotation support</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin:10px 0 0;font-size:14px;">
+        Detailed pinout verification &amp; firmware requirements:
+        <a href="https://ledonlinesale.com/novastar-receiving-card-replacement-compatibility-chart/">Complete NovaStar Receiving Card Replacement Compatibility Chart</a>
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>3. Field Engineering Downloads, DC Power Supplies &amp; Genuine Parts Index</h2>
+      <ul class="res-list">
+        <li><strong>DC Power Rail Matching (5V / 4.5V / 4.2V / Dual Common-Cathode):</strong> <a href="https://ledonlinesale.com/led-display-power-supply-replacement-5v-4-5v-4-2v-guide/">LED Display Power Supply Replacement &amp; 80% Derating Guide</a></li>
+        <li><strong>NovaLCT, VMP, SmartLCT &amp; Specification PDFs:</strong> <a href="https://ledonlinesale.com/downloads/">Official LED Controller Software &amp; Firmware Download Center</a></li>
+        <li><strong>Master Parts Directory (1,280+ NovaStar, Colorlight, Huidu, Brompton &amp; Meanwell SKUs):</strong> <a href="https://ledonlinesale.com/all-led-parts-catalog/">All LED Display Parts &amp; Controllers Catalog</a> (<a href="https://ledonlinesale.com/">LEDOnlineSale Global Store</a>)</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    Open-Source Commercial AV &amp; LED Video Wall Engineering Reference &bull; MIT License &bull; Updated December 2026
+  </footer>
+
+  <script>
+    (function(){
+      var wEl = document.getElementById('px-w');
+      var hEl = document.getElementById('px-h');
+      var bEl = document.getElementById('bit-mode');
+      var out = document.getElementById('calc-result');
+      function update(){
+        var w = Math.max(64, parseInt(wEl.value, 10) || 1920);
+        var h = Math.max(64, parseInt(hEl.value, 10) || 1080);
+        var cap = parseInt(bEl.value, 10) || 650000;
+        var total = w * h;
+        var rawPorts = Math.ceil(total / cap);
+        var practicalPorts = Math.ceil(total / (cap * 0.92));
+        var rec = 'NovaStar VX400 (4 ports)';
+        if (practicalPorts > 4 && practicalPorts <= 6) rec = 'NovaStar VX600 (6 ports)';
+        else if (practicalPorts > 6 && practicalPorts <= 10) rec = 'NovaStar VX1000 (10 ports)';
+        else if (practicalPorts > 10 && practicalPorts <= 16) rec = 'NovaStar VX16s / MCTRL4K (16 ports)';
+        else if (practicalPorts > 16 && practicalPorts <= 20) rec = 'NovaStar MX40 Pro (20 ports) or H2/H5 Splicer';
+        else if (practicalPorts > 20) rec = 'NovaStar H5 / H9 / H15 Modular Video Wall Splicer (' + practicalPorts + ' RJ45 ports via 16-port output cards)';
+        out.innerHTML = 'Total Pixels: <strong>' + total.toLocaleString() + ' px</strong> | Theoretical Minimum Ports: <strong>' + rawPorts + '</strong> (Practical Cabinet-Aligned Ports: <strong>' + practicalPorts + ' RJ45 ports</strong>) | Recommended Controller: <strong>' + rec + '</strong>.';
+      }
+      [wEl, hEl, bEl].forEach(function(el){ el.addEventListener('input', update); el.addEventListener('change', update); });
+      update();
+    })();
+  </script>
+</body>
+</html>
