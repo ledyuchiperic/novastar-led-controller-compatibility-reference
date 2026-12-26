@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NovaStar Controller, Splicer &amp; Receiving Card Engineering Calculator (2027 Reference)</title>
-  <meta name="description" content="Open-source AV engineering calculator &amp; reference: compute NovaStar RJ45 Ethernet port pixel loads (VX400/VX600/VX1000/H-Series), discontinued MRV336/A5s receiving card replacements, and 5V/4.2V LED power supply sizing." />
+  <title>NovaStar, Colorlight &amp; COEX Controller, Splicer &amp; Receiving Card Calculator (2027)</title>
+  <meta name="description" content="Open-source AV engineering calculator &amp; reference: compute NovaStar/Colorlight/COEX RJ45 Ethernet port pixel loads, discontinued MRV336/5A-75B receiving card replacements, 320x160 HUB75 scan rates, and 5V/4.2V PSU sizing." />
   <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ledyuchiperic.github.io/novastar-led-controller-compatibility-reference/" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "NovaStar LED Controller, Video Splicer & Receiving Card Engineering Compatibility Reference",
-    "description": "Interactive Ethernet port pixel-loading calculator, legacy NovaStar receiving card drop-in replacement matrix, and DC power supply derating formulas for commercial LED video walls.",
+    "headline": "NovaStar, Colorlight, Huidu & COEX LED Controller, Video Splicer & Receiving Card Engineering Reference",
+    "description": "Interactive Ethernet port pixel-loading calculator, legacy NovaStar/Colorlight/Huidu receiving card replacement matrix, HUB75 module scan identification, and DC power supply derating formulas.",
     "proficiencyLevel": "Expert",
     "datePublished": "2026-12-25",
-    "dateModified": "2026-12-25"
+    "dateModified": "2026-12-26"
   }
   </script>
   <style>
@@ -48,15 +49,15 @@
   <header>
     <div class="wrap">
       <span class="badge">Open-Source AV Field Engineering Reference</span>
-      <h1>NovaStar LED Controller, Video Splicer &amp; Receiving Card Calculator</h1>
-      <p>Instant Gigabit Ethernet RJ45 port pixel-load estimator (8-bit / 10-bit / 12-bit), discontinued receiving card pin-compatible replacement matrix, and cabinet DC power supply derating guide.</p>
+      <h1>NovaStar, Colorlight &amp; COEX LED Controller &amp; Receiving Card Calculator</h1>
+      <p>Instant Gigabit Ethernet RJ45 port pixel-load estimator (8-bit / 10-bit / 120Hz), discontinued receiving card pin-compatible replacement matrix, HUB75 module scan lookup, and DC power derating guide.</p>
     </div>
   </header>
 
   <main>
     <section class="card">
-      <h2>1. Interactive NovaStar RJ45 Port Load &amp; Controller Selector</h2>
-      <p>Enter your LED video wall pixel matrix and bit-depth to calculate required Gigabit Ethernet output ports, optical 10G fiber channels, and matching NovaStar all-in-one controller or H-Series splicer capacity.</p>
+      <h2>1. Interactive NovaStar &amp; Colorlight RJ45 Port Load Selector</h2>
+      <p>Enter your LED video wall pixel matrix and bit-depth to calculate required Gigabit Ethernet output ports, optical 10G fiber channels, and matching all-in-one controller or modular splicer capacity.</p>
       <div class="calc-grid">
         <label>Wall Width (Pixels)
           <input type="number" id="px-w" value="3840" min="128" max="32768" step="64" />
@@ -74,23 +75,24 @@
         </label>
       </div>
       <div class="out-box" id="calc-result">
-        Total Pixels: <strong>8,294,400 px</strong> | Minimum RJ45 Ports Needed: <strong>13 ports</strong> (at 95% practical cabinet-grid packing: <strong>14–16 ports</strong>) | Recommended Hardware: <strong>NovaStar VX16s / MCTRL4K / MX40 Pro / H2 Splicer</strong>.
+        Total Pixels: <strong>8,294,400 px</strong> | Minimum RJ45 Ports Needed: <strong>13 ports</strong> (Practical Cabinet-Aligned Ports: <strong>14–16 ports</strong>) | Recommended Hardware: <strong>NovaStar MCTRL4K / COEX MX40 Pro / Colorlight X16E / H2 Splicer</strong>.
       </div>
       <p style="margin:14px 0 0;font-size:14px;">
         Full port-by-port specs &amp; live spare hardware pricing:
-        <a href="https://ledonlinesale.com/novastar-vx400-vs-vx600-vs-vx1000-pro-comparison/">NovaStar VX400 vs. VX600 vs. VX1000 Comparison Matrix</a> &bull;
-        <a href="https://ledonlinesale.com/novastar-h2-h5-h9-h15-h20-splicer-configuration-guide/">NovaStar H2 / H5 / H9 / H15 / H20 Splicer Configuration Guide</a>
+        <a href="https://ledonlinesale.com/novastar-vx400-vs-vx600-vs-vx1000-pro-comparison/">NovaStar VX400 vs. VX600 vs. VX1000 Pro Matrix</a> &bull;
+        <a href="https://ledonlinesale.com/brompton-tessera-sx40-s8-vs-novastar-mx40-pro-coex-guide/">Brompton SX40 vs. NovaStar COEX MX40 Pro XR Guide</a> &bull;
+        <a href="https://ledonlinesale.com/novastar-h2-h5-h9-h15-h20-splicer-configuration-guide/">NovaStar H2–H20 Splicer Guide</a>
       </p>
     </section>
 
     <section class="card">
-      <h2>2. Discontinued NovaStar Receiving Card Drop-In Replacement Table</h2>
-      <p>Use this cross-reference when servicing older fixed or touring LED cabinets whose original MRV or Armor receiving card is end-of-life (EOL):</p>
+      <h2>2. Discontinued Receiving Card Cross-Reference (NovaStar, Colorlight &amp; Huidu)</h2>
+      <p>Use this cross-reference when servicing fixed or touring LED cabinets whose original receiving card is end-of-life (EOL):</p>
       <div style="overflow-x:auto;">
         <table>
           <thead>
             <tr>
-              <th>Legacy / EOL Receiving Card</th>
+              <th>Control Ecosystem &amp; Legacy Card</th>
               <th>Interface Type</th>
               <th>Active Replacement SKU</th>
               <th>Max Cabinet Load &amp; Field Note</th>
@@ -98,44 +100,48 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>MRV300 / MRV330 / MRV328</strong></td>
-              <td>8 &times; HUB75E</td>
-              <td><strong>NovaStar MRV208-1 / MRV412</strong></td>
-              <td>256&times;256 to 512&times;512 px; reload <code>.rcfgx</code> in NovaLCT V5.4+</td>
+              <td><strong>NovaStar MRV336 / MRV328 / MRV366</strong></td>
+              <td>12–16 &times; HUB75E</td>
+              <td><strong>NovaStar DH7512-S / MRV416</strong></td>
+              <td>512&times;512 px (PWM IC); clone <code>.rcfgx</code> in NovaLCT V5.4+</td>
             </tr>
             <tr>
-              <td><strong>MRV336 / MRV316 / MRV366</strong></td>
-              <td>16 &times; HUB75E</td>
-              <td><strong>NovaStar MRV416</strong></td>
-              <td>512&times;384 / 512&times;512 px (PWM IC); direct 16-group ribbon match</td>
+              <td><strong>NovaStar Armor A4s / A5s / A8s</strong></td>
+              <td>High-Density Board Slot</td>
+              <td><strong>A5s Plus / A8s-N / A10s Pro</strong></td>
+              <td>HDR10/HLG, Dynamic Booster &amp; COEX VMP support on A10s Pro</td>
             </tr>
             <tr>
-              <td><strong>Armor A4s / A5s</strong></td>
-              <td>High-Density Board Connector</td>
-              <td><strong>NovaStar A5s Plus</strong></td>
-              <td>512&times;384 px; supports pixel-level chroma calibration &amp; seam correction</td>
+              <td><strong>Colorlight 5A-75 / 5A-75B / i5A</strong></td>
+              <td>8&times; HUB75E or Mini-Slot</td>
+              <td><strong>Colorlight 5A-75B / i5A / i5A-905</strong></td>
+              <td>256&times;512 to 512&times;384 px; read back <code>.rcvbp</code> in LEDVISION (pwd <code>168</code>)</td>
             </tr>
             <tr>
-              <td><strong>Armor A7s / A8s</strong></td>
-              <td>High-Density Board Connector</td>
-              <td><strong>NovaStar A8s-N / A10s Pro</strong></td>
-              <td>HDR10/HLG, low latency &amp; 90&deg; image rotation support</td>
+              <td><strong>Huidu HD-R501 / R512 / R512T</strong></td>
+              <td>12–16 &times; HUB75E</td>
+              <td><strong>Huidu HD-R712 / HD-R716</strong></td>
+              <td>Pairs with HD-A3L–A6L cloud boxes &amp; HD-VP210S–VP1220S processors</td>
             </tr>
           </tbody>
         </table>
       </div>
       <p style="margin:10px 0 0;font-size:14px;">
-        Detailed pinout verification &amp; firmware requirements:
-        <a href="https://ledonlinesale.com/novastar-receiving-card-replacement-compatibility-chart/">Complete NovaStar Receiving Card Replacement Compatibility Chart</a>
+        Ecosystem wiring &amp; configuration guides:
+        <a href="https://ledonlinesale.com/novastar-receiving-card-replacement-compatibility-chart/">NovaStar Receiving Card Replacement Chart</a> &bull;
+        <a href="https://ledonlinesale.com/colorlight-x4s-x6-x8-z6-controller-5a-75b-wiring-guide/">Colorlight X4S/X6/X8E/X16E/Z6 &amp; 5A-75B Wiring Guide</a> &bull;
+        <a href="https://ledonlinesale.com/huidu-hd-a3l-a4l-a5l-a6l-vp-controller-selection-guide/">Huidu HD-A3L–A6L &amp; VP-Series Selection Guide</a>
       </p>
     </section>
 
     <section class="card">
-      <h2>3. Field Engineering Downloads, DC Power Supplies &amp; Genuine Parts Index</h2>
+      <h2>3. HUB75 Replacement Modules, DC Power Supplies &amp; Software Downloads</h2>
       <ul class="res-list">
-        <li><strong>DC Power Rail Matching (5V / 4.5V / 4.2V / Dual Common-Cathode):</strong> <a href="https://ledonlinesale.com/led-display-power-supply-replacement-5v-4-5v-4-2v-guide/">LED Display Power Supply Replacement &amp; 80% Derating Guide</a></li>
-        <li><strong>NovaLCT, VMP, SmartLCT &amp; Specification PDFs:</strong> <a href="https://ledonlinesale.com/downloads/">Official LED Controller Software &amp; Firmware Download Center</a></li>
-        <li><strong>Master Parts Directory (1,280+ NovaStar, Colorlight, Huidu, Brompton &amp; Meanwell SKUs):</strong> <a href="https://ledonlinesale.com/all-led-parts-catalog/">All LED Display Parts &amp; Controllers Catalog</a> (<a href="https://ledonlinesale.com/">LEDOnlineSale Global Store</a>)</li>
+        <li><strong>Broken 320&times;160mm &amp; 250&times;250mm HUB75 Module Pitch &amp; Scan Identifier:</strong> <a href="https://ledonlinesale.com/led-display-module-replacement-320x160-250x250-hub75-guide/">How to Identify &amp; Replace 320&times;160 &amp; 250&times;250 HUB75 LED Modules (1/2 to 1/64 Scan)</a></li>
+        <li><strong>DC Power Rail Matching (5V / 4.5V / 4.2V Common-Cathode):</strong> <a href="https://ledonlinesale.com/led-display-power-supply-replacement-5v-4-5v-4-2v-guide/">LED Display Power Supply Replacement &amp; 80% Derating Guide</a></li>
+        <li><strong>NovaLCT, VMP, LEDVISION, HDPlayer &amp; Firmware Packages:</strong> <a href="https://ledonlinesale.com/downloads/">Official LED Controller Software &amp; Manuals Download Hub</a></li>
+        <li><strong>Master Genuine Parts Directory (1,280+ SKUs):</strong> <a href="https://ledonlinesale.com/all-led-parts-catalog/">All In-Stock LED Display Controllers, Receiving Cards &amp; Power Supplies Catalog</a> (<a href="https://ledonlinesale.com/">LEDOnlineSale Store</a>)</li>
+        <li><strong>Companion Architectural &amp; Structural MEP Calculator:</strong> <a href="https://ledyuchiperic.github.io/commercial-led-display-engineering-reference/">Commercial dvLED Dead-Load &amp; Glazing Calculator</a> &bull; <a href="https://ledyuchiperic.github.io/">Engineering Reference Portal Home</a></li>
       </ul>
     </section>
   </main>
@@ -157,12 +163,12 @@
         var total = w * h;
         var rawPorts = Math.ceil(total / cap);
         var practicalPorts = Math.ceil(total / (cap * 0.92));
-        var rec = 'NovaStar VX400 (4 ports)';
-        if (practicalPorts > 4 && practicalPorts <= 6) rec = 'NovaStar VX600 (6 ports)';
-        else if (practicalPorts > 6 && practicalPorts <= 10) rec = 'NovaStar VX1000 (10 ports)';
-        else if (practicalPorts > 10 && practicalPorts <= 16) rec = 'NovaStar VX16s / MCTRL4K (16 ports)';
-        else if (practicalPorts > 16 && practicalPorts <= 20) rec = 'NovaStar MX40 Pro (20 ports) or H2/H5 Splicer';
-        else if (practicalPorts > 20) rec = 'NovaStar H5 / H9 / H15 Modular Video Wall Splicer (' + practicalPorts + ' RJ45 ports via 16-port output cards)';
+        var rec = 'NovaStar VX400 / Colorlight X4S / Huidu HD-VP410S (4 ports)';
+        if (practicalPorts > 4 && practicalPorts <= 6) rec = 'NovaStar VX600 Pro / COEX MX20 / Colorlight X6 (6 ports)';
+        else if (practicalPorts > 6 && practicalPorts <= 10) rec = 'NovaStar VX1000 Pro / COEX MX30 / Colorlight X8E (8–10 ports)';
+        else if (practicalPorts > 10 && practicalPorts <= 16) rec = 'Colorlight X16E (16 ports) / NovaStar MCTRL4K (16 ports)';
+        else if (practicalPorts > 16 && practicalPorts <= 20) rec = 'NovaStar COEX MX40 Pro (20 ports) or H2/H5 Splicer';
+        else if (practicalPorts > 20) rec = 'NovaStar H5 / H9 / H15 Modular Video Splicer or MX2000 Pro (' + practicalPorts + ' RJ45 ports)';
         out.innerHTML = 'Total Pixels: <strong>' + total.toLocaleString() + ' px</strong> | Theoretical Minimum Ports: <strong>' + rawPorts + '</strong> (Practical Cabinet-Aligned Ports: <strong>' + practicalPorts + ' RJ45 ports</strong>) | Recommended Controller: <strong>' + rec + '</strong>.';
       }
       [wEl, hEl, bEl].forEach(function(el){ el.addEventListener('input', update); el.addEventListener('change', update); });
